@@ -102,6 +102,9 @@ public class Main {
 //        Document novoUser = new Document("name","iiiii");
 //        user.insertOne(novoUser);
 
+//        Document updDocument = new Document("name", "Alii");
+//        individuos.updateOne(updDocument, new Document("$set", new Document("idade", 2)));
+
         try {
             while (cursor.hasNext()){
                 Document doc = cursor.next();
