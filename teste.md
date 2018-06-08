@@ -87,3 +87,29 @@ String municipio = "";
 String relacionamento = "";
 String data_inicio = "";
 String data_fim = "";
+
+
+    public static void criarCadastro() {
+
+//        Individuo individuoii = new Individuo();
+//        individuoii = solicitarInformacaoUser();
+
+        Certidao crtd = new Certidao();
+        crtd.setTipo("Nascimento");
+        crtd.setCartorio("Cartorio II");
+        crtd.setLivro("Primeiro");
+        crtd.setFolha(21);
+        crtd.setTermo("Oitavo");
+
+        MongoClient mongoClient = null;
+
+        MongoClientURI uri = new MongoClientURI("mongodb://beatriz:123qwe@ds247690.mlab.com:47690/cadastro");
+        MongoClient cli = new MongoClient(uri);
+        MongoDatabase db = cli.getDatabase(uri.getDatabase());
+
+        MongoCollection<Document> user =  db.getCollection("test");
+        MongoCursor<Document> cursor = user.find().iterator();
+
+        Document novoUser = new Document("crtd", Certidao.class);
+        user.insertOne(novoUser);
+    }
